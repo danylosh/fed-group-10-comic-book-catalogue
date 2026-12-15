@@ -1,5 +1,7 @@
 # comic-book-catalogue
 
+Project documentation: [docs/](docs/README.md)
+
 ## Features
 
 - **TypeScript** - For type safety and improved developer experience

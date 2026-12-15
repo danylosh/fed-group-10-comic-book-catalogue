@@ -77,7 +77,7 @@ Repository: https://github.com/danylosh/fed-group-10-comic-book-catalogue
   - [Shared UI package](packages/ui/src/)
   - [Shared types package](packages/types/src/)
   - [Server layered architecture](apps/server/src/modules/)
-  - [Architecture docs](apps/server/architecture/architecture.md)
+  - [Architecture docs](docs/architecture.md)
 
 ### Technical Quality (7 points)
 
@@ -143,9 +143,14 @@ Repository: https://github.com/danylosh/fed-group-10-comic-book-catalogue
   - [Environment schemas](apps/web/.env.schema), [server env schema](apps/server/.env.schema), [db env schema](packages/db/.env.schema)
 - **Necessary documentation without over-documenting source code:**
   - [README](README.md)
-  - [Architecture overview](apps/server/architecture/architecture.md)
-  - [Backend guide](apps/server/architecture/backend.md)
-  - [Typing principles](apps/server/architecture/types.md)
+  - [Documentation index](docs/README.md)
+  - [Architecture overview](docs/architecture.md)
+  - [Frontend guide](docs/frontend.md)
+  - [Backend guide](docs/backend.md)
+  - [API reference](docs/api.md)
+  - [Database guide](docs/database.md)
+  - [Testing guide](docs/testing.md)
+  - [Configuration and deployment](docs/configuration.md)
 
 ### Advanced Features and Independent Learning (8 points)
 
@@ -154,7 +159,7 @@ Repository: https://github.com/danylosh/fed-group-10-comic-book-catalogue
   - [API routes](apps/server/src/routes/api.routes.ts)
   - [OpenAPI route](apps/server/src/routes/openapi.routes.ts)
   - [Book module](apps/server/src/modules/book/book.routes.ts)
-  - [Layered backend architecture](apps/server/architecture/architecture.md)
+  - [Layered backend architecture](docs/backend.md)
 - **CRUD in backend system, fetched by frontend:**
   - Backend modules: [books](apps/server/src/modules/book/), [categories](apps/server/src/modules/category/), [customers](apps/server/src/modules/customer/), [orders](apps/server/src/modules/order/), [statistics](apps/server/src/modules/statistics/)
   - [Prisma schema](packages/db/prisma/schema/schema.prisma), [initial migration](packages/db/prisma/migrations/20261109105623_init/migration.sql)
