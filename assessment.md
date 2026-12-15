@@ -34,6 +34,7 @@ Repository: https://github.com/danylosh/fed-group-10-comic-book-catalogue
 - **Functions without logical or syntax errors:** Type checks, linting, and automated tests.
   - [TypeScript config](apps/web/tsconfig.json)
   - [Test suite](packages/web-tests/tests/)
+  - Little word about tests, they include checking for component's accessibility and correct functionalities on par with right form validation.
   - [Root scripts](package.json)
 
 ### User Experience (7 points)
