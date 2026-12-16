@@ -10,7 +10,7 @@ Repository: https://github.com/danylosh/fed-group-10-comic-book-catalogue
   - [README feature overview](README.md#features)
   - [Frontend application](apps/web/)
   - [Dashboard route](apps/web/src/routes/_auth/dashboard.tsx)
-- **Application consists of multiple (>= 8) React components:** 27 app components plus shared UI primitives.
+- **Application consists of multiple (>= 8) React components:** 26 app component files plus shared UI primitives.
   - [App components directory](apps/web/src/components/)
   - [App shell](apps/web/src/components/app-shell.tsx), [app sidebar](apps/web/src/components/app-sidebar.tsx), [dashboard stat card](apps/web/src/components/stat-card.tsx), [book form dialog](apps/web/src/components/book-form-dialog.tsx), [order form dialog](apps/web/src/components/order-form-dialog.tsx), [customer form dialog](apps/web/src/components/customer-form-dialog.tsx), [category manager dialog](apps/web/src/components/category-manager-dialog.tsx), [pagination](apps/web/src/components/pagination.tsx), [status badges](apps/web/src/components/status-badges.tsx), [loading states](apps/web/src/components/loading-states.tsx)
   - [Shared UI package](packages/ui/src/components/)
@@ -58,7 +58,7 @@ Repository: https://github.com/danylosh/fed-group-10-comic-book-catalogue
   - [Pending component configuration](apps/web/src/main.tsx)
   - [Loading states used in dashboard](apps/web/src/routes/_auth/dashboard.tsx), [catalogue](apps/web/src/routes/_auth/catalogue/index.tsx), [orders](apps/web/src/routes/_auth/orders/index.tsx)
   - [Button spinner states](apps/web/src/components/book-form-dialog.tsx), [login demo spinner](apps/web/src/routes/login.tsx)
-- **Form validation supports the user:** Client-side validation with inline field errors plus shared Zod schemas.
+- **Form validation supports the user:** Client-side validation with inline field errors; the API validates requests again with shared Zod schemas.
   - [Book form validation](apps/web/src/components/book-form-dialog.tsx)
   - [Customer form validation](apps/web/src/components/customer-form-dialog.tsx)
   - [Sign-in validation](apps/web/src/components/sign-in-form.tsx)

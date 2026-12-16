@@ -1,6 +1,6 @@
 # Frontend
 
-The frontend is a React 19 + TypeScript SPA in `apps/web`, built with Vite 8. It uses TanStack Router for file-based routing, TanStack Query for server state, React Hook Form + Zod for forms, Tailwind CSS v4, and shared shadcn/Base UI primitives from `packages/ui`.
+The frontend is a React 19 + TypeScript SPA in `apps/web`, built with Vite 8. It uses TanStack Router for file-based routing, TanStack Query for server state, TanStack Form with Zod for the sign-in and sign-up forms, Tailwind CSS v4, and shared shadcn/Base UI primitives from `packages/ui`.
 
 ## Entry and Providers
 
@@ -35,7 +35,7 @@ The frontend is a React 19 + TypeScript SPA in `apps/web`, built with Vite 8. It
 
 ## Components
 
-App-specific components live in `apps/web/src/components/` (27 components) and compose shared primitives from `packages/ui/src/components/`.
+App-specific components live in `apps/web/src/components/` (26 component files) and compose shared primitives from `packages/ui/src/components/`.
 
 - **Shell/navigation:** `app-shell`, `app-sidebar`, `header`, `brand-mark`, `user-menu`, `mode-toggle`, `theme-provider`.
 - **Data display:** `stat-card`, `book-cover`, `status-badges`, `pagination`, `page-header`, `empty-state` (including `ErrorState`), `loading-states`, `loader`.
@@ -64,7 +64,7 @@ Shared UI primitives include buttons, cards, dialogs, dropdown menus, inputs, la
 
 ## Forms and Validation
 
-Form dialogs use React Hook Form with Zod resolvers and reusable `FormField` components for labels and inline errors. Client-side rules mirror the shared request validators where practical. Mutations show success/error toasts and keep dialogs open on failure; loading buttons show spinners and are disabled while submitting.
+Sign-in and sign-up use TanStack Form with Zod schemas defined in the form components. The book, customer, category, and order dialogs keep their values in local component state and validate them by hand. The book and customer dialogs show inline errors through the reusable `FormField` component, with rules that mirror the shared request validators. Mutations show success/error toasts and keep dialogs open on failure; loading buttons show spinners and are disabled while submitting.
 
 Shared formatters in `apps/web/src/lib/format.ts` handle currency, dates/timestamps, initials, pluralization, and error-message extraction. Labels and badge styles for conditions, memberships, and order statuses live in `apps/web/src/lib/constants.ts`.
 

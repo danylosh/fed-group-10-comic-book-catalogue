@@ -2,7 +2,7 @@
 
 Base URL in local development: `http://localhost:3002/api`
 
-All feature endpoints require an authenticated Better Auth session cookie. Unauthenticated requests receive `401` with `{ "message": "Unauthorized" }`. The web client sends cookies with `credentials: "include"`.
+All feature endpoints require an authenticated Better Auth session cookie. Unauthenticated requests receive `401` with `{ "message": "Unauthorized" }`. Input validation runs before the session check, so a malformed request returns `400` even without a session. The web client sends cookies with `credentials: "include"`.
 
 OpenAPI metadata is generated from the same route definitions and Zod schemas and served at `GET /api/openapi`.
 
@@ -128,7 +128,7 @@ List query parameters:
 | `search` | string | Matches customer first/last name, book title, or positive integer order number |
 | `customerId` | UUID | Optional |
 | `status` | enum | `NEW`, `PROCESSING`, `COMPLETED`, `CANCELLED` |
-| `dateFrom`, `dateTo` | date | Coerced from query string; inclusive bounds on order date |
+| `dateFrom`, `dateTo` | date | Coerced to a timestamp; inclusive bounds on `orderDate`. A date-only value means 00:00 UTC, so a date-only `dateTo` excludes later orders on that day |
 | `sortBy` | enum | `orderNumber`, `orderDate`, `totalPrice`; default `orderDate` |
 | `sortOrder` | enum | `asc`, `desc`; default `desc` |
 | `page` / `pageSize` | positive integers | Defaults `1` / `20`; page size maximum `100` |
@@ -178,11 +178,16 @@ Response shape:
 
 ## Error Format
 
-Domain and auth errors are JSON objects with a `message` field:
+The response body depends on where the error comes from:
 
-```json
-{ "message": "This book is in an order" }
-```
+| Source | Status | Body |
+| --- | --- | --- |
+| Auth middleware | `401` | JSON `{ "message": "Unauthorized" }` |
+| Request validation | `400` | JSON with `success: false`, the received `data`, and an `error` list of validation issues |
+| Domain rules (`HTTPException`) | `404`, `409` | Plain text, for example `This book is in an order` |
+| Unhandled errors | `500` | Plain text `Internal Server Error` |
+
+The web client turns all of these into an `ApiError`.
 
 Common status codes:
 
@@ -191,5 +196,14 @@ Common status codes:
 - `404` — resource not found (`Book not found: <id>`, `Order not found`, etc.)
 - `409` — conflicts (referenced records, insufficient stock, concurrent status change)
 - `500` — unexpected server errors
+
+### Known limitations
+
+Some database errors are not mapped to a specific status yet and return `500`:
+
+- a duplicate category name or customer email
+- updating or deleting a book, category, or customer that does not exist
+- updating the status of an order that does not exist
+- using a `categoryId` or `customerId` that does not exist when saving a book or creating an order
 
 Response schemas are defined in `packages/types/src/<resource>/response/` and shared by server controllers and the frontend API client.
