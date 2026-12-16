@@ -85,7 +85,7 @@ All feature endpoints (books, categories, customers, orders, statistics) require
   - the order records the authenticated `createdById` (nullable if absent).
 - Status updates (`NEW`, `PROCESSING`, `COMPLETED`, `CANCELLED`) run in a transaction with optimistic concurrency: if another request changed the status first, the update returns `409` (`Order changed, try again`).
 - Moving an order to `CANCELLED` restores stock; moving away from `CANCELLED` takes stock again (and can fail with `409 Not enough stock`).
-- Missing orders/books return `404` with messages such as `Order not found` or `Book not found: <id>`.
+- Reading a missing order, or ordering a missing book, returns `404` (`Order not found`, `Book not found: <id>`). A status update for a missing order currently returns `500`.
 
 ### Statistics
 
@@ -95,7 +95,8 @@ All feature endpoints (books, categories, customers, orders, statistics) require
 ## Errors and Status Codes
 
 - Controllers return explicit status codes (`200`, `201`) and use `satisfies` against shared response types.
-- Expected domain failures throw `HTTPException` from `hono/http-exception`, which the app returns as JSON `{ "message": "..." }`.
+- Expected domain failures throw `HTTPException` from `hono/http-exception`. The app has no custom `onError` handler, so these are returned as plain text. The auth middleware returns JSON `{ "message": "Unauthorized" }`.
+- Database errors that are not checked first (duplicate unique values, unknown ids on writes) return `500`.
 - Common failures: `400` validation errors, `401 Unauthorized`, `404` not found, `409` referential or concurrency/stock conflicts.
 
 ## OpenAPI
