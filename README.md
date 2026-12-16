@@ -114,6 +114,14 @@ Run standalone Node/Bun tools that use Varlock from the owning app directory so 
 
 Environment variables are read from each app's `.env` file (baked into web builds for public variables) and overridden in `docker-compose.yml` for container networking.
 
+#### Prepare environment files
+
+Before starting Docker Compose, copy the environment schemas:
+
+```bash
+cp apps/server/.env.schema apps/server/.env
+cp apps/web/.env.schema apps/web/.env
+
 For more details, see the guide on [Deploying with Docker Compose](https://www.better-t-stack.dev/docs/guides/docker).
 
 ## Git Hooks and Formatting
