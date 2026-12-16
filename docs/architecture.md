@@ -118,7 +118,7 @@ Server state is owned by React Query; page-specific filters, pagination, and dia
 
 - **End-to-end types:** Zod validators in `packages/types` are consumed by the server for validation and OpenAPI schemas and imported by the web app for API client and UI types.
 - **Validation at boundaries:** The server validates params, query strings, and JSON bodies before controllers run. Forms also validate locally for immediate user feedback.
-- **Explicit errors:** The API returns `{ "message": "..." }` errors with appropriate status codes. The web client wraps failures in `ApiError`, surfaces toast messages for mutations, and shows retryable error states for failed queries.
+- **Explicit errors:** Domain failures return a matching status code with a plain-text message, while auth and validation failures return JSON (see [API Reference](api.md#error-format)). The web client wraps failures in `ApiError`, surfaces toast messages for mutations, and shows retryable error states for failed queries.
 - **Environment validation:** Varlock schemas generate typed `ENV` accessors for each workspace. Shared packages receive configuration or initialized clients rather than reading environment files directly.
 - **Consistent UI:** Tailwind CSS v4 design tokens and shared shadcn/Base UI primitives live in `packages/ui`; app-specific feature components live in `apps/web/src/components/`.
 - **Accessibility and responsiveness:** Shared dialogs/menus provide keyboard and screen-reader behavior; app components add labels, `aria-hidden` decorative covers, accessible status controls, semantic loading/error regions, and responsive layouts.
