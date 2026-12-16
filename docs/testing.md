@@ -9,7 +9,7 @@ The web application has a dedicated Vitest + Testing Library test workspace at `
 | `npm test` | Turborepo `test` task across the workspace |
 | `npm run test:web` | Vitest test suite in `packages/web-tests` |
 | `npm run check-types -w @comic-book-catalogue/web-tests` | TypeScript check for the test package |
-| `npm run test -w @comic-book-catalogue/web-tests -- --watch` | Vitest watch mode |
+| `npm run test:watch -w @comic-book-catalogue/web-tests` | Vitest watch mode |
 
 The suite currently contains **17 test files / 72 passing tests**.
 
