@@ -113,12 +113,13 @@ Run standalone Node/Bun tools that use Varlock from the owning app directory so 
 - Start: npm run docker:up
 - Logs: npm run docker:logs
 - Stop: npm run docker:down
+- Addresses: web app at http://localhost:3001, API at http://localhost:3000 (different from the `npm run dev` ports)
 
 Environment variables are read from each app's `.env` file (baked into web builds for public variables) and overridden in `docker-compose.yml` for container networking.
 
 For more details, see the guide on [Deploying with Docker Compose](https://www.better-t-stack.dev/docs/guides/docker).
 
-## Git Hooks and Formatting
+## Formatting and Linting
 
 - Run checks: `npm run check`
 
@@ -149,7 +150,11 @@ comic-book-catalogue/
 ├── packages/
 │   ├── ui/          # Shared shadcn/ui components and styles
 │   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
+│   ├── config/      # Shared TypeScript configuration
+│   ├── db/          # Database schema & client
+│   ├── types/       # Shared Zod validators and types
+│   └── web-tests/   # Vitest + Testing Library tests
+├── docs/            # Project documentation
 ```
 
 ## Available Scripts
@@ -159,6 +164,8 @@ comic-book-catalogue/
 - `npm run dev:web`: Start only the web application
 - `npm run dev:server`: Start only the server
 - `npm run check-types`: Check TypeScript types across all apps
+- `npm test`: Run the test suite
+- `npm run db:seed`: Seed the demo account and sample data
 - `npm run db:push`: Push schema changes to database
 - `npm run db:generate`: Generate database client/types
 - `npm run db:migrate`: Run database migrations
