@@ -1,10 +1,10 @@
-import { HTTPException } from "hono/http-exception";
 import type { Prisma } from "@comic-book-catalogue/db";
 import type {
 	CustomerFindManyInput,
 	CustomerGetAllResult,
 	CustomerRecord,
 } from "@comic-book-catalogue/types/customer/repository";
+import { HTTPException } from "hono/http-exception";
 
 import { db } from "../../db";
 import { customerSelector } from "./utils/customer.utils.selector";

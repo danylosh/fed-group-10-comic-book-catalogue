@@ -1,4 +1,3 @@
-import { HTTPException } from "hono/http-exception";
 import { Prisma } from "@comic-book-catalogue/db";
 import type {
 	BookCreateRequest,
@@ -12,6 +11,7 @@ import type {
 	BookRemoveResponse,
 	BookUpdateResponse,
 } from "@comic-book-catalogue/types/book/response";
+import { HTTPException } from "hono/http-exception";
 
 import { bookRepository } from "./book.repository";
 import { bookFormatter } from "./utils/book.utils.formatter";

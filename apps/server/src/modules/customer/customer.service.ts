@@ -1,4 +1,3 @@
-import { HTTPException } from "hono/http-exception";
 import type { Prisma } from "@comic-book-catalogue/db";
 import type {
 	CustomerCreateRequest,
@@ -12,6 +11,7 @@ import type {
 	CustomerRemoveResponse,
 	CustomerUpdateResponse,
 } from "@comic-book-catalogue/types/customer/response";
+import { HTTPException } from "hono/http-exception";
 
 import { customerRepository } from "./customer.repository";
 import { customerFormatter } from "./utils/customer.utils.formatter";

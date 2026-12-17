@@ -33,12 +33,12 @@ utils/                  Prisma selectors and response formatters
 
 Registration in `routes/api.routes.ts`:
 
-| Prefix | Module |
-| --- | --- |
-| `/api/books` | `book` |
-| `/api/categories` | `category` |
-| `/api/customers` | `customer` |
-| `/api/orders` | `order` |
+| Prefix            | Module       |
+| ----------------- | ------------ |
+| `/api/books`      | `book`       |
+| `/api/categories` | `category`   |
+| `/api/customers`  | `customer`   |
+| `/api/orders`     | `order`      |
 | `/api/statistics` | `statistics` |
 
 ### Validation and Types

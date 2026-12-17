@@ -154,7 +154,7 @@ Repository: https://github.com/danylosh/fed-group-10-comic-book-catalogue
 
 ### Advanced Features and Independent Learning (8 points)
 
-- **Server-side components / backend server:** Hono server with modular routes, controllers, services, repositories, and OpenAPI docs. 
+- **Server-side components / backend server:** Hono server with modular routes, controllers, services, repositories, and OpenAPI docs.
   - [Server entry](apps/server/src/index.ts)
   - [API routes](apps/server/src/routes/api.routes.ts)
   - [OpenAPI route](apps/server/src/routes/openapi.routes.ts)

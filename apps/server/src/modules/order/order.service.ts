@@ -1,4 +1,3 @@
-import { HTTPException } from "hono/http-exception";
 import { Prisma } from "@comic-book-catalogue/db";
 import type {
 	OrderCreateRequest,
@@ -11,6 +10,7 @@ import type {
 	OrderGetByIdResponse,
 	OrderUpdateStatusResponse,
 } from "@comic-book-catalogue/types/order/response";
+import { HTTPException } from "hono/http-exception";
 
 import { bookRepository } from "../book/book.repository";
 import { orderRepository } from "./order.repository";
@@ -153,7 +153,7 @@ const create = async (
 		},
 	};
 
-		const order = await orderRepository.create(data, orderItems);
+	const order = await orderRepository.create(data, orderItems);
 
 	return orderFormatter.createFormatter(order);
 };

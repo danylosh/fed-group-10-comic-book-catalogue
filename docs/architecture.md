@@ -20,26 +20,26 @@ PostgreSQL
 
 The repository is an npm-workspaces monorepo orchestrated by Turborepo. Shared concerns live in packages instead of being duplicated between applications:
 
-| Workspace | Responsibility |
-| --- | --- |
-| `apps/web` | React 19 single-page application built with Vite |
-| `apps/server` | Hono API on Node.js, built with tsdown and run with tsx in development |
-| `packages/auth` | `createAuth` factory wrapping Better Auth with the Prisma adapter |
-| `packages/db` | Prisma schema, migrations, generated client, and `createPrismaClient` with `@prisma/adapter-pg` |
-| `packages/types` | Shared Zod request/response validators and inferred TypeScript types |
-| `packages/ui` | Shared shadcn/Base UI components, Tailwind styles, and design tokens |
-| `packages/config` | Shared TypeScript base configuration |
-| `packages/web-tests` | Vitest + Testing Library suite targeting the web app |
+| Workspace            | Responsibility                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `apps/web`           | React 19 single-page application built with Vite                                                |
+| `apps/server`        | Hono API on Node.js, built with tsdown and run with tsx in development                          |
+| `packages/auth`      | `createAuth` factory wrapping Better Auth with the Prisma adapter                               |
+| `packages/db`        | Prisma schema, migrations, generated client, and `createPrismaClient` with `@prisma/adapter-pg` |
+| `packages/types`     | Shared Zod request/response validators and inferred TypeScript types                            |
+| `packages/ui`        | Shared shadcn/Base UI components, Tailwind styles, and design tokens                            |
+| `packages/config`    | Shared TypeScript base configuration                                                            |
+| `packages/web-tests` | Vitest + Testing Library suite targeting the web app                                            |
 
 ## Runtime Topology
 
 Local development runs three processes:
 
-| Service | Address | Notes |
-| --- | --- | --- |
-| Web (Vite) | `http://localhost:3003` | `apps/web/vite.config.ts` uses a strict port |
-| API (Hono/Node) | `http://localhost:3002` | Port comes from `PORT`, default `3002` |
-| PostgreSQL | `localhost:5435` on the host | Docker Compose maps container port `5432` to `5435` |
+| Service         | Address                      | Notes                                               |
+| --------------- | ---------------------------- | --------------------------------------------------- |
+| Web (Vite)      | `http://localhost:3003`      | `apps/web/vite.config.ts` uses a strict port        |
+| API (Hono/Node) | `http://localhost:3002`      | Port comes from `PORT`, default `3002`              |
+| PostgreSQL      | `localhost:5435` on the host | Docker Compose maps container port `5432` to `5435` |
 
 The web application calls the API directly at `VITE_SERVER_URL`. CORS on the server allows the origin configured in `CORS_ORIGIN` and includes credentials so Better Auth cookies work across the two origins.
 

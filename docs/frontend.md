@@ -19,17 +19,17 @@ The frontend is a React 19 + TypeScript SPA in `apps/web`, built with Vite 8. It
 
 ## Routes
 
-| Path | File | Access | Description |
-| --- | --- | --- | --- |
-| `/` | `routes/index.tsx` | Public | Redirects to `/dashboard` |
-| `/login` | `routes/login.tsx` | Public | Sign-in/sign-up page with demo sign-in; redirects signed-in users to dashboard |
-| `/dashboard` | `routes/_auth/dashboard.tsx` | Protected | Summary cards, statistics, and recent activity |
-| `/catalogue` | `routes/_auth/catalogue/index.tsx` | Protected | Searchable, filterable, paginated comic book list |
-| `/catalogue/$bookId` | `routes/_auth/catalogue/$bookId.tsx` | Protected | Book details, edit, and delete actions |
-| `/customers` | `routes/_auth/customers/index.tsx` | Protected | Searchable, filterable, paginated customer list |
-| `/customers/$customerId` | `routes/_auth/customers/$customerId.tsx` | Protected | Customer details and management actions |
-| `/orders` | `routes/_auth/orders/index.tsx` | Protected | Filterable, paginated order list and order creation |
-| `/orders/$orderId` | `routes/_auth/orders/$orderId.tsx` | Protected | Order details, line items, and status updates |
+| Path                     | File                                     | Access    | Description                                                                    |
+| ------------------------ | ---------------------------------------- | --------- | ------------------------------------------------------------------------------ |
+| `/`                      | `routes/index.tsx`                       | Public    | Redirects to `/dashboard`                                                      |
+| `/login`                 | `routes/login.tsx`                       | Public    | Sign-in/sign-up page with demo sign-in; redirects signed-in users to dashboard |
+| `/dashboard`             | `routes/_auth/dashboard.tsx`             | Protected | Summary cards, statistics, and recent activity                                 |
+| `/catalogue`             | `routes/_auth/catalogue/index.tsx`       | Protected | Searchable, filterable, paginated comic book list                              |
+| `/catalogue/$bookId`     | `routes/_auth/catalogue/$bookId.tsx`     | Protected | Book details, edit, and delete actions                                         |
+| `/customers`             | `routes/_auth/customers/index.tsx`       | Protected | Searchable, filterable, paginated customer list                                |
+| `/customers/$customerId` | `routes/_auth/customers/$customerId.tsx` | Protected | Customer details and management actions                                        |
+| `/orders`                | `routes/_auth/orders/index.tsx`          | Protected | Filterable, paginated order list and order creation                            |
+| `/orders/$orderId`       | `routes/_auth/orders/$orderId.tsx`       | Protected | Order details, line items, and status updates                                  |
 
 `routes/_auth/route.tsx` is the protected layout. Its `beforeLoad` calls `authClient.getSession()` and redirects to `/login` when no session exists; it returns the session as route context and renders `AppShell`.
 

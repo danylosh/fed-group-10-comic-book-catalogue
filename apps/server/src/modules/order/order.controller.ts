@@ -31,7 +31,7 @@ const create = async (
 	c: Context,
 	body: OrderCreateRequest,
 ): Promise<Response> => {
-	const order = await orderService.create(body, c.get("userId"))
+	const order = await orderService.create(body, c.get("userId"));
 	return c.json(order satisfies OrderCreateResponse, StatusCodes.CREATED);
 };
 

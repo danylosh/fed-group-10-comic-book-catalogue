@@ -1,4 +1,4 @@
-import { Button } from "@comic-book-catalogue/ui/components/button"
+import { Button } from "@comic-book-catalogue/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -7,16 +7,16 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@comic-book-catalogue/ui/components/dropdown-menu"
-import { Link, useNavigate } from "@tanstack/react-router"
-import { LayoutDashboard, User, LogOut } from "lucide-react"
-import { toast } from "sonner"
+} from "@comic-book-catalogue/ui/components/dropdown-menu";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { LayoutDashboard, LogOut, User } from "lucide-react";
+import { toast } from "sonner";
 
-import { authClient } from "@/lib/auth-client"
+import { authClient } from "@/lib/auth-client";
 
 export default function UserMenu() {
-	const navigate = useNavigate()
-	const { data: session, isPending } = authClient.useSession()
+	const navigate = useNavigate();
+	const { data: session, isPending } = authClient.useSession();
 
 	if (isPending) {
 		return (
@@ -24,7 +24,7 @@ export default function UserMenu() {
 				<User className="h-4 w-4" />
 				<span className="sr-only">Loading account</span>
 			</Button>
-		)
+		);
 	}
 
 	if (!session) {
@@ -32,14 +32,14 @@ export default function UserMenu() {
 			<Button variant="outline" size="sm" render={<Link to="/login" />}>
 				Sign in
 			</Button>
-		)
+		);
 	}
 
 	const handleSignOut = async () => {
-		await authClient.signOut()
-		toast.success("Signed out")
-		await navigate({ to: "/login" })
-	}
+		await authClient.signOut();
+		toast.success("Signed out");
+		await navigate({ to: "/login" });
+	};
 
 	return (
 		<DropdownMenu>
@@ -53,7 +53,7 @@ export default function UserMenu() {
 				<DropdownMenuGroup>
 					<DropdownMenuLabel>
 						<div className="flex flex-col gap-0.5">
-							<span className="text-sm text-foreground">
+							<span className="text-foreground text-sm">
 								{session.user.name}
 							</span>
 							<span className="truncate font-normal">{session.user.email}</span>
@@ -79,5 +79,5 @@ export default function UserMenu() {
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>
-	)
+	);
 }

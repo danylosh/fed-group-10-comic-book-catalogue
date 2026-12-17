@@ -26,8 +26,6 @@ app.get("/api/openapi", openApiRoutes);
 
 app.route("/api", apiRoutes);
 
-
-
 app.get("/health", async (c) => {
 	await db.$queryRaw`SELECT 1`;
 	return c.json({ status: "ok" });

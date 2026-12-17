@@ -1,9 +1,9 @@
-import { HTTPException } from "hono/http-exception";
 import type { Prisma } from "@comic-book-catalogue/db";
 import type {
 	CategoryFindManyInput,
 	CategoryRecord,
 } from "@comic-book-catalogue/types/category/repository";
+import { HTTPException } from "hono/http-exception";
 
 import { db } from "../../db";
 import { categorySelector } from "./utils/category.utils.selector";

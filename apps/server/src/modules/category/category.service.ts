@@ -1,4 +1,3 @@
-import { HTTPException } from "hono/http-exception";
 import type {
 	CategoryCreateRequest,
 	CategoryGetAllRequest,
@@ -11,6 +10,7 @@ import type {
 	CategoryRemoveResponse,
 	CategoryUpdateResponse,
 } from "@comic-book-catalogue/types/category/response";
+import { HTTPException } from "hono/http-exception";
 
 import { categoryRepository } from "./category.repository";
 import { categoryFormatter } from "./utils/category.utils.formatter";

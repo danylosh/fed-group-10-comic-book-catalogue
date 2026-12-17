@@ -23,26 +23,26 @@ Schema files are split by concern under `packages/db/prisma/schema/`.
 
 `Category`
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | String (UUID) | Primary key |
-| `name` | String | Unique |
-| `books` | Book[] | Relation |
-| `createdAt`, `updatedAt` | DateTime | Timestamps |
+| Field                    | Type          | Notes       |
+| ------------------------ | ------------- | ----------- |
+| `id`                     | String (UUID) | Primary key |
+| `name`                   | String        | Unique      |
+| `books`                  | Book[]        | Relation    |
+| `createdAt`, `updatedAt` | DateTime      | Timestamps  |
 
 `Book`
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | String (UUID) | Primary key |
-| `title`, `author`, `publisher` | String | Required |
-| `publicationYear` | Int | Validated by API (1900 to next year) |
-| `condition` | BookCondition | Defaults to `GOOD` |
-| `price` | Decimal(10, 2) | Required |
-| `stock` | Int | Defaults to `0` |
-| `categoryId` | String | Relation to `Category` (`onDelete: Restrict`) |
-| `orderItems` | OrderItem[] | Relation |
-| `createdAt`, `updatedAt` | DateTime | Timestamps |
+| Field                          | Type           | Notes                                         |
+| ------------------------------ | -------------- | --------------------------------------------- |
+| `id`                           | String (UUID)  | Primary key                                   |
+| `title`, `author`, `publisher` | String         | Required                                      |
+| `publicationYear`              | Int            | Validated by API (1900 to next year)          |
+| `condition`                    | BookCondition  | Defaults to `GOOD`                            |
+| `price`                        | Decimal(10, 2) | Required                                      |
+| `stock`                        | Int            | Defaults to `0`                               |
+| `categoryId`                   | String         | Relation to `Category` (`onDelete: Restrict`) |
+| `orderItems`                   | OrderItem[]    | Relation                                      |
+| `createdAt`, `updatedAt`       | DateTime       | Timestamps                                    |
 
 Indexes: `categoryId`, `title`.
 
@@ -52,14 +52,14 @@ Indexes: `categoryId`, `title`.
 
 `Customer` (mapped to table `customers`)
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | String (UUID) | Primary key |
-| `firstName`, `lastName`, `phoneNumber` | String | Required |
-| `email` | String | Unique |
-| `membership` | MembershipStatus | Defaults to `NONE` |
-| `orders` | Order[] | Relation |
-| `createdAt`, `updatedAt` | DateTime | Timestamps |
+| Field                                  | Type             | Notes              |
+| -------------------------------------- | ---------------- | ------------------ |
+| `id`                                   | String (UUID)    | Primary key        |
+| `firstName`, `lastName`, `phoneNumber` | String           | Required           |
+| `email`                                | String           | Unique             |
+| `membership`                           | MembershipStatus | Defaults to `NONE` |
+| `orders`                               | Order[]          | Relation           |
+| `createdAt`, `updatedAt`               | DateTime         | Timestamps         |
 
 Index: `(lastName, firstName)`.
 
@@ -69,29 +69,29 @@ Index: `(lastName, firstName)`.
 
 `Order`
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | String (UUID) | Primary key |
-| `orderNumber` | Int | Unique, autoincrement, default |
-| `customerId` | String | Relation to `Customer` (`onDelete: Restrict`) |
-| `status` | OrderStatus | Defaults to `NEW` |
-| `totalPrice` | Decimal(10, 2) | Default `0`; computed on creation |
-| `createdById` | String? | Optional relation to `User` (`onDelete: SetNull`) |
-| `items` | OrderItem[] | Line items |
-| `orderDate` | DateTime | Default `now()` |
-| `createdAt`, `updatedAt` | DateTime | Timestamps |
+| Field                    | Type           | Notes                                             |
+| ------------------------ | -------------- | ------------------------------------------------- |
+| `id`                     | String (UUID)  | Primary key                                       |
+| `orderNumber`            | Int            | Unique, autoincrement, default                    |
+| `customerId`             | String         | Relation to `Customer` (`onDelete: Restrict`)     |
+| `status`                 | OrderStatus    | Defaults to `NEW`                                 |
+| `totalPrice`             | Decimal(10, 2) | Default `0`; computed on creation                 |
+| `createdById`            | String?        | Optional relation to `User` (`onDelete: SetNull`) |
+| `items`                  | OrderItem[]    | Line items                                        |
+| `orderDate`              | DateTime       | Default `now()`                                   |
+| `createdAt`, `updatedAt` | DateTime       | Timestamps                                        |
 
 Indexes: `customerId`, `status`, `orderDate`.
 
 `OrderItem`
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | String (UUID) | Primary key |
-| `orderId` | String | Relation to `Order` (`onDelete: Cascade`) |
-| `bookId` | String | Relation to `Book` (`onDelete: Restrict`) |
-| `quantity` | Int | Default `1` |
-| `unitPrice` | Decimal(10, 2) | Price snapshot at order creation |
+| Field       | Type           | Notes                                     |
+| ----------- | -------------- | ----------------------------------------- |
+| `id`        | String (UUID)  | Primary key                               |
+| `orderId`   | String         | Relation to `Order` (`onDelete: Cascade`) |
+| `bookId`    | String         | Relation to `Book` (`onDelete: Restrict`) |
+| `quantity`  | Int            | Default `1`                               |
+| `unitPrice` | Decimal(10, 2) | Price snapshot at order creation          |
 
 Constraints: unique `(orderId, bookId)`; index on `bookId`.
 

@@ -123,22 +123,18 @@ For more details, see the guide on [Deploying with Docker Compose](https://www.b
 
 - Run checks: `npm run check`
 
-
-
 ## API Endpoints
 
 Books, categories, customers, orders and statistics require sign-in.
 
-| Resource | Endpoints |
-| --- | --- |
-| Books | GET, POST /api/books and GET, PATCH, DELETE /api/books/:id |
-| Categories | GET, POST /api/categories and GET, PATCH, DELETE /api/categories/:id |
-| Customers | GET, POST /api/customers and GET, PATCH, DELETE /api/customers/:id |
-| Orders | GET, POST /api/orders, GET /api/orders/:id, PATCH /api/orders/:id/status |
-| Statistics | GET /api/statistics/summary |
-| Health | GET /health |
-
-
+| Resource   | Endpoints                                                                |
+| ---------- | ------------------------------------------------------------------------ |
+| Books      | GET, POST /api/books and GET, PATCH, DELETE /api/books/:id               |
+| Categories | GET, POST /api/categories and GET, PATCH, DELETE /api/categories/:id     |
+| Customers  | GET, POST /api/customers and GET, PATCH, DELETE /api/customers/:id       |
+| Orders     | GET, POST /api/orders, GET /api/orders/:id, PATCH /api/orders/:id/status |
+| Statistics | GET /api/statistics/summary                                              |
+| Health     | GET /health                                                              |
 
 ## Project Structure
 

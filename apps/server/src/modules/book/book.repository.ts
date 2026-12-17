@@ -1,4 +1,3 @@
-import { HTTPException } from "hono/http-exception";
 import type { Prisma } from "@comic-book-catalogue/db";
 import type {
 	BookFindManyInput,
@@ -6,6 +5,7 @@ import type {
 	BookPriceRecord,
 	BookRecord,
 } from "@comic-book-catalogue/types/book/repository";
+import { HTTPException } from "hono/http-exception";
 
 import { db } from "../../db";
 import { bookSelector } from "./utils/book.utils.selector";
@@ -23,9 +23,7 @@ export const bookRepository = {
 		return { books, total };
 	},
 
-	getById(
-		where: Prisma.BookWhereUniqueInput,
-	): Promise<BookRecord | null> {
+	getById(where: Prisma.BookWhereUniqueInput): Promise<BookRecord | null> {
 		return db.book.findUnique({
 			where,
 			select: bookSelector.getByIdSelector(),
@@ -69,4 +67,4 @@ export const bookRepository = {
 			select: { id: true },
 		});
 	},
-	}
+};
